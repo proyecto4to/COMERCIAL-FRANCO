@@ -1,0 +1,162 @@
+# Integración continua de Franco Gestión.
+# Verifica tipos, pruebas (dominio, API contra PostgreSQL real y migración), construcción de la web y dependencias.
+# La base de pruebas es efímera: un contenedor PostgreSQL 18 con claves generadas en cada ejecución.
+# PENDIENTE: validar la primera ejecución en GitHub (msnodesqlv8 es un módulo nativo y en Linux puede compilarse).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      e2e:
+        description: Ejecutar también las pruebas E2E (Playwright + axe)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PGHOST: 127.0.0.1
+  PGPORT: '55432'
+  PGDATABASE: franco_prueba
+  APP_DB_USER: franco_app
+  OWNER_DB_USER: franco_owner
+  HOST: 127.0.0.1
+  PORT: '8080'
+  TZ_NEGOCIO: America/Asuncion
+  # Contenedor efímero, accesible solo dentro del runner. Se puede reemplazar por un secreto del repositorio.
+  PG_SUPER_PASSWORD: ${{ secrets.CI_PG_SUPER || 'solo-ci-efimera' }}
+
+jobs:
+  verificar:
+    name: Tipos, pruebas, construcción y auditoría
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: franco_super
+          POSTGRES_PASSWORD: ${{ secrets.CI_PG_SUPER || 'solo-ci-efimera' }}
+          POSTGRES_INITDB_ARGS: --data-checksums --locale-provider=icu --icu-locale=es-PY
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U franco_super"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Dependencias del sistema (cliente psql y ODBC para msnodesqlv8)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client unixodbc-dev
+
+      - name: Claves efímeras de los roles de la base
+        run: |
+          echo "APP_DB_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          echo "OWNER_DB_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+
+      - name: Roles y base aislada franco_prueba (igual que ops/postgres-local.ps1 -Accion pruebas)
+        env:
+          PGPASSWORD: ${{ env.PG_SUPER_PASSWORD }}
+        run: |
+          psql -h 127.0.0.1 -p 55432 -U franco_super -d postgres -v ON_ERROR_STOP=1 <<SQL
+          CREATE ROLE franco_owner LOGIN PASSWORD '${OWNER_DB_PASSWORD}';
+          CREATE ROLE franco_app LOGIN PASSWORD '${APP_DB_PASSWORD}';
+          CREATE DATABASE franco_prueba OWNER franco_owner ENCODING 'UTF8' TEMPLATE template0 LOCALE_PROVIDER icu ICU_LOCALE 'es-PY' LOCALE 'C';
+          REVOKE ALL ON DATABASE franco_prueba FROM PUBLIC;
+          GRANT CONNECT, TEMPORARY ON DATABASE franco_prueba TO franco_owner;
+          GRANT CONNECT ON DATABASE franco_prueba TO franco_app;
+          SQL
+          psql -h 127.0.0.1 -p 55432 -U franco_super -d franco_prueba -v ON_ERROR_STOP=1 -c "REVOKE ALL ON SCHEMA public FROM PUBLIC;"
+
+      - name: Instalación reproducible
+        run: npm ci
+
+      - name: Chequeo de tipos
+        run: npm run typecheck
+
+      # Las pruebas de migración sobre la base migrada se omiten solas si no hay .env (no hay datos reales en CI).
+      - name: Pruebas (dominio, integración de la API y migración)
+        run: npm test
+
+      - name: Construcción de la interfaz
+        run: npm run web:build
+
+      - name: Auditoría de dependencias
+        run: npm audit --audit-level=high
+
+  e2e:
+    name: E2E y accesibilidad (opcional)
+    needs: verificar
+    if: github.event_name == 'workflow_dispatch' && inputs.e2e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: franco_super
+          POSTGRES_PASSWORD: ${{ secrets.CI_PG_SUPER || 'solo-ci-efimera' }}
+          POSTGRES_INITDB_ARGS: --data-checksums --locale-provider=icu --icu-locale=es-PY
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U franco_super"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Dependencias del sistema
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client unixodbc-dev
+      - name: Claves efímeras y .env de CI (sin secretos versionados)
+        run: |
+          APP=$(openssl rand -hex 24); OWNER=$(openssl rand -hex 24)
+          echo "APP_DB_PASSWORD=$APP" >> "$GITHUB_ENV"
+          echo "OWNER_DB_PASSWORD=$OWNER" >> "$GITHUB_ENV"
+          printf 'PGHOST=127.0.0.1\nPGPORT=55432\nPGDATABASE=franco_prueba\nAPP_DB_USER=franco_app\nAPP_DB_PASSWORD=%s\nOWNER_DB_USER=franco_owner\nOWNER_DB_PASSWORD=%s\nHOST=127.0.0.1\nPORT=8080\nTZ_NEGOCIO=America/Asuncion\n' "$APP" "$OWNER" > .env
+          chmod 600 .env
+      - name: Roles y base aislada franco_prueba
+        env:
+          PGPASSWORD: ${{ env.PG_SUPER_PASSWORD }}
+        run: |
+          psql -h 127.0.0.1 -p 55432 -U franco_super -d postgres -v ON_ERROR_STOP=1 <<SQL
+          CREATE ROLE franco_owner LOGIN PASSWORD '${OWNER_DB_PASSWORD}';
+          CREATE ROLE franco_app LOGIN PASSWORD '${APP_DB_PASSWORD}';
+          CREATE DATABASE franco_prueba OWNER franco_owner ENCODING 'UTF8' TEMPLATE template0 LOCALE_PROVIDER icu ICU_LOCALE 'es-PY' LOCALE 'C';
+          GRANT CONNECT, TEMPORARY ON DATABASE franco_prueba TO franco_owner;
+          GRANT CONNECT ON DATABASE franco_prueba TO franco_app;
+          SQL
+      - run: npm ci
+      - name: Navegador para Playwright (canal chrome, como tests/e2e/playwright.config.ts)
+        run: npx playwright install --with-deps chrome
+      - run: npm run web:build
+      - name: Pruebas E2E con axe
+        run: npm run e2e
+      - name: Informe de Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-playwright
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

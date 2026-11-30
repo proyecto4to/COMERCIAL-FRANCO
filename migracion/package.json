@@ -1,0 +1,15 @@
+{
+  "name": "@franco/migracion",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Motor de migración: réplica fiel (capa A), modelo modernizado (capa B) y reconciliación. Lee el origen SQL Server SOLO en lectura.",
+  "dependencies": {
+    "msnodesqlv8": "6.3.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}

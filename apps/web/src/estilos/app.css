@@ -1,0 +1,624 @@
+/* Franco Gestión · marco de la aplicación, pantallas e impresión. */
+
+.saltar {
+  position: absolute;
+  left: var(--esp-2);
+  top: -3rem;
+  z-index: 100;
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--c-primario);
+  color: var(--c-primario-texto);
+  border-radius: var(--radio-md);
+  font-weight: var(--peso-medio);
+}
+
+.saltar:focus {
+  top: var(--esp-2);
+  color: var(--c-primario-texto);
+}
+
+/* ------------------------------------------------------------------ marco */
+.marco {
+  display: grid;
+  grid-template-columns: var(--ancho-lateral) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.lateral {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-superficie);
+  border-right: 1px solid var(--c-borde);
+  z-index: var(--z-menu);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border-bottom: 1px solid var(--c-borde);
+  text-decoration: none;
+  color: var(--c-texto);
+}
+
+.marca-simbolo {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radio-md);
+  background: var(--c-primario);
+  color: var(--c-primario-texto);
+  font-weight: 800;
+  font-size: var(--texto-lg);
+}
+
+.marca-texto strong {
+  display: block;
+  font-size: var(--texto-lg);
+  line-height: 1.1;
+}
+
+.marca-texto span {
+  font-size: var(--texto-xs);
+  color: var(--c-texto-3);
+}
+
+.nav {
+  flex: 1;
+  padding: var(--esp-2) 0 var(--esp-4);
+}
+
+.nav-grupo + .nav-grupo {
+  margin-top: var(--esp-2);
+}
+
+.nav-grupo h2 {
+  padding: var(--esp-3) var(--esp-4) var(--esp-1);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-texto-3);
+}
+
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 2.25rem;
+  padding: 0 var(--esp-4);
+  border-left: 3px solid transparent;
+  color: var(--c-texto-2);
+  text-decoration: none;
+  font-weight: var(--peso-medio);
+}
+
+.nav a:hover {
+  background: var(--c-superficie-2);
+  color: var(--c-texto);
+}
+
+.nav a[aria-current='page'] {
+  background: var(--c-primario-suave);
+  color: var(--c-primario-texto-suave);
+  border-left-color: var(--c-primario);
+}
+
+.nav a svg {
+  flex: none;
+}
+
+.lateral-pie {
+  padding: var(--esp-3) var(--esp-4);
+  border-top: 1px solid var(--c-borde);
+  font-size: var(--texto-xs);
+  color: var(--c-texto-3);
+}
+
+.area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-cabecera);
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 3.25rem;
+  padding: 0 var(--esp-6);
+  background: color-mix(in srgb, var(--c-fondo) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--c-borde);
+}
+
+.cabecera-espacio {
+  flex: 1;
+}
+
+.cabecera-usuario {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: var(--texto-sm);
+  color: var(--c-texto-2);
+}
+
+.cabecera-usuario strong {
+  color: var(--c-texto);
+}
+
+.boton-menu {
+  display: none;
+}
+
+main#contenido {
+  padding: var(--esp-5) var(--esp-6) var(--esp-10);
+  width: 100%;
+  max-width: 1440px;
+}
+
+main#contenido:focus {
+  outline: none;
+}
+
+.fondo-menu {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .marco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lateral {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(18rem, 85vw);
+    transform: translateX(-105%);
+    transition: transform var(--transicion);
+    box-shadow: var(--sombra-3);
+  }
+
+  .lateral[data-abierta='true'] {
+    transform: none;
+  }
+
+  .fondo-menu[data-abierto='true'] {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-menu) - 1);
+    background: rgb(15 14 10 / 0.45);
+  }
+
+  .boton-menu {
+    display: inline-flex;
+  }
+
+  .cabecera {
+    padding: 0 var(--esp-3);
+  }
+
+  main#contenido {
+    padding: var(--esp-4) var(--esp-3) var(--esp-8);
+  }
+
+  .ocultar-movil {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ páginas */
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-5);
+}
+
+.pagina-cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.pagina-cabecera > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  min-width: 0;
+}
+
+.pagina-cabecera p {
+  color: var(--c-texto-2);
+}
+
+.miga {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  font-size: var(--texto-sm);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+}
+
+.filtros .campo {
+  min-width: 9rem;
+}
+
+.filtros .campo-busqueda {
+  flex: 1 1 16rem;
+}
+
+.dos-columnas {
+  display: grid;
+  gap: var(--esp-4);
+  grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .dos-columnas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--esp-1) var(--esp-4);
+  margin: 0;
+}
+
+.datos dt {
+  color: var(--c-texto-2);
+  font-size: var(--texto-sm);
+}
+
+.datos dd {
+  margin: 0;
+  font-weight: var(--peso-medio);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.texto-secundario {
+  color: var(--c-texto-2);
+}
+
+.texto-pequeno {
+  font-size: var(--texto-sm);
+}
+
+.texto-peligro {
+  color: var(--c-peligro);
+}
+
+.texto-exito {
+  color: var(--c-exito);
+}
+
+.texto-alerta {
+  color: var(--c-alerta);
+}
+
+.separador {
+  border: 0;
+  border-top: 1px solid var(--c-borde);
+  margin: var(--esp-2) 0;
+}
+
+.pila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  flex-wrap: wrap;
+}
+
+.fila-entre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+/* ------------------------------------------------------------------ ingreso */
+.ingreso {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--esp-4);
+  background:
+    radial-gradient(ellipse at top left, var(--c-primario-suave), transparent 55%),
+    var(--c-fondo);
+}
+
+.ingreso-caja {
+  width: min(24rem, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-5);
+  padding: var(--esp-8) var(--esp-6);
+}
+
+.ingreso-caja .marca {
+  border: 0;
+  padding: 0;
+}
+
+/* ------------------------------------------------------------------ punto de venta */
+.pdv {
+  display: grid;
+  gap: var(--esp-4);
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .pdv {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pdv-panel {
+  position: sticky;
+  top: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.total-grande {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  padding: var(--esp-4);
+  border-radius: var(--radio-lg);
+  background: var(--c-primario);
+  color: var(--c-primario-texto);
+}
+
+.total-grande span {
+  font-size: var(--texto-sm);
+  opacity: 0.9;
+}
+
+.total-grande output {
+  font-size: var(--texto-3xl);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-4);
+  font-size: var(--texto-sm);
+  color: var(--c-texto-2);
+}
+
+.atajos span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+}
+
+.lineas .entrada {
+  min-height: var(--alto-control-compacto);
+}
+
+.lineas .col-cantidad {
+  width: 7.5rem;
+}
+
+.lineas .col-precio {
+  width: 9.5rem;
+}
+
+.lineas .col-importe {
+  width: 9rem;
+}
+
+.liquidacion {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--esp-1) var(--esp-3);
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+.liquidacion dt {
+  color: var(--c-texto-2);
+}
+
+.liquidacion dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.liquidacion .total {
+  font-weight: var(--peso-fuerte);
+  font-size: var(--texto-md);
+  color: var(--c-texto);
+  border-top: 1px solid var(--c-borde);
+  padding-top: var(--esp-1);
+}
+
+/* ------------------------------------------------------------------ gráfico */
+.grafico {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.grafico .barra {
+  fill: var(--c-primario);
+}
+
+.grafico .barra:hover {
+  fill: var(--c-primario-hover);
+}
+
+.grafico .eje {
+  stroke: var(--c-borde-fuerte);
+}
+
+.grafico .rejilla {
+  stroke: var(--c-borde);
+  stroke-dasharray: 2 3;
+}
+
+.grafico text {
+  fill: var(--c-texto-3);
+  font-size: 10px;
+  font-family: var(--fuente);
+}
+
+/* ------------------------------------------------------------------ conteo de caja */
+.conteo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: var(--esp-3);
+}
+
+.conteo .campo label {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ comprobante e impresión */
+.comprobante {
+  display: none;
+  color: #000;
+  background: #fff;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.comprobante table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comprobante th,
+.comprobante td {
+  border: 1px solid #000;
+  padding: 2px 4px;
+}
+
+.comprobante .encabezado {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  border: 1px solid #000;
+  margin-bottom: 6px;
+}
+
+.comprobante .encabezado > div {
+  padding: 6px 8px;
+}
+
+.comprobante .encabezado > div + div {
+  border-left: 1px solid #000;
+  text-align: center;
+}
+
+.comprobante .titulo-doc {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.comprobante .numero-doc {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--fuente-mono);
+}
+
+.comprobante .datos-cliente {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 12px;
+  border: 1px solid #000;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+}
+
+.comprobante .copia {
+  margin-top: 8px;
+  font-size: 9px;
+  text-align: right;
+}
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .zona-impresion,
+  .zona-impresion * {
+    visibility: visible;
+  }
+
+  .zona-impresion {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
+
+  .comprobante {
+    display: block;
+  }
+
+  .no-imprimir {
+    display: none !important;
+  }
+
+  .tabla thead th {
+    position: static;
+  }
+
+  .tarjeta {
+    box-shadow: none;
+    border-color: #999;
+  }
+}

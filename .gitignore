@@ -1,0 +1,24 @@
+# Dependencias y compilados
+node_modules/
+dist/
+apps/web/dist/
+*.tsbuildinfo
+
+# Secretos y configuración local (NUNCA versionar)
+.env
+.env.*
+!.env.example
+
+# Datos, respaldos y registros (pueden contener datos personales)
+datos/
+respaldos/
+logs/
+*.dump
+*.bak
+*.7z
+migracion/_staging/
+
+# Resultados de pruebas
+test-results/
+playwright-report/
+coverage/

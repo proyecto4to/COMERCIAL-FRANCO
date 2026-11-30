@@ -1,0 +1,44 @@
+{
+  "name": "franco-gestion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Franco Gestión: reconstrucción moderna del sistema de gestión PuntoV de Comercial Franco (ventas, stock, caja, créditos, compras, informes).",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "migracion"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run packages",
+    "test:api": "vitest run apps/api",
+    "db:migrar": "node --env-file=.env db/migrar.ts",
+    "migracion:capa-a": "node --env-file=.env migracion/src/cli.ts capa-a",
+    "migracion:vistas": "node --env-file=.env migracion/src/cli.ts vistas",
+    "migracion:capa-b": "node --env-file=.env migracion/src/cli.ts capa-b",
+    "migracion:reconciliar": "node --env-file=.env migracion/src/cli.ts reconciliar",
+    "migracion:todo": "node --env-file=.env migracion/src/cli.ts todo",
+    "api": "node --env-file=.env apps/api/src/servidor.ts",
+    "web:dev": "npm run dev -w @franco/web",
+    "web:build": "npm run build -w @franco/web",
+    "e2e": "playwright test -c tests/e2e/playwright.config.ts",
+    "test:migracion": "vitest run migracion",
+    "admin": "node --env-file=.env apps/api/src/cli-admin.ts",
+    "rendimiento": "node --env-file=.env migracion/src/rendimiento.ts",
+    "respaldo": "pwsh -NoProfile -File ops/respaldo.ps1 -Accion respaldar",
+    "respaldo:verificar": "pwsh -NoProfile -File ops/respaldo.ps1 -Accion verificar"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^24",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

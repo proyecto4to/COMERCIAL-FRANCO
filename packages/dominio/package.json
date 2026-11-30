@@ -1,0 +1,11 @@
+{
+  "name": "@franco/dominio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Reglas de negocio puras de Franco Gestión (IVA, totales, cuotas, intereses, arqueo, stock, códigos legados). Sin dependencias de infraestructura.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

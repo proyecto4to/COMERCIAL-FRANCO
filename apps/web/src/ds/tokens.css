@@ -1,0 +1,264 @@
+/*
+ * Franco Gestión · tokens del design system.
+ * Paleta sobria de punto de venta: papel cálido + verde petróleo, con estados que siempre combinan color y texto.
+ * Contrastes verificados para WCAG 2.2 AA (texto ≥ 4,5:1; bordes de controles y foco ≥ 3:1).
+ */
+:root {
+  color-scheme: light;
+
+  /* Tipografía: fuentes del sistema (la app corre en la LAN, a veces sin Internet). */
+  --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --fuente-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', monospace;
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.8125rem;
+  --texto-md: 0.875rem;
+  --texto-lg: 1rem;
+  --texto-xl: 1.25rem;
+  --texto-2xl: 1.625rem;
+  --texto-3xl: 2.25rem;
+  --peso-normal: 400;
+  --peso-medio: 550;
+  --peso-fuerte: 650;
+  --interlineado: 1.45;
+
+  /* Espaciado (escala de 4 px). */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.25rem;
+  --esp-6: 1.5rem;
+  --esp-8: 2rem;
+  --esp-10: 2.5rem;
+
+  /* Formas y profundidad. */
+  --radio-sm: 4px;
+  --radio-md: 6px;
+  --radio-lg: 10px;
+  --radio-pill: 999px;
+  --sombra-1: 0 1px 2px rgb(30 28 22 / 0.08);
+  --sombra-2: 0 2px 8px rgb(30 28 22 / 0.10), 0 1px 2px rgb(30 28 22 / 0.06);
+  --sombra-3: 0 12px 32px rgb(30 28 22 / 0.18), 0 2px 6px rgb(30 28 22 / 0.08);
+
+  /* Capas. */
+  --z-cabecera: 10;
+  --z-menu: 20;
+  --z-desplegable: 30;
+  --z-dialogo: 50;
+  --z-aviso: 60;
+
+  /* Controles. */
+  --alto-control: 2.25rem;
+  --alto-control-compacto: 2rem;
+  --ancho-lateral: 15rem;
+  --transicion: 120ms ease-out;
+
+  /* Color · modo claro. */
+  --c-fondo: #f3f2ee;
+  --c-superficie: #ffffff;
+  --c-superficie-2: #f8f7f4;
+  --c-superficie-3: #eceae4;
+  --c-borde: #d8d5cc;
+  --c-borde-fuerte: #8a8579;
+  --c-texto: #1d1c19;
+  --c-texto-2: #4f4b43;
+  --c-texto-3: #6b665c;
+  --c-primario: #0f5c4d;
+  --c-primario-hover: #0b4a3e;
+  --c-primario-texto: #ffffff;
+  --c-primario-suave: #e1efe9;
+  --c-primario-texto-suave: #0b4a3e;
+  --c-exito: #1d6b3a;
+  --c-exito-suave: #e2f2e7;
+  --c-alerta: #7f4e00;
+  --c-alerta-suave: #fbf0d9;
+  --c-peligro: #a3242b;
+  --c-peligro-suave: #fbe5e5;
+  --c-info: #1f5b93;
+  --c-info-suave: #e3edf8;
+  --c-neutro: #4f4b43;
+  --c-neutro-suave: #ecebe6;
+  --c-foco: #1a5fb4;
+  --c-seleccion: #cfe3dc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    color-scheme: dark;
+    --c-fondo: #141513;
+    --c-superficie: #1c1d1a;
+    --c-superficie-2: #222420;
+    --c-superficie-3: #2b2d28;
+    --c-borde: #363832;
+    --c-borde-fuerte: #75776d;
+    --c-texto: #ecebe6;
+    --c-texto-2: #c2c0b8;
+    --c-texto-3: #a3a097;
+    --c-primario: #4fbf9f;
+    --c-primario-hover: #6fd0b3;
+    --c-primario-texto: #0b1f1a;
+    --c-primario-suave: #17332b;
+    --c-primario-texto-suave: #9fe3cd;
+    --c-exito: #86d9a2;
+    --c-exito-suave: #173022;
+    --c-alerta: #f0c060;
+    --c-alerta-suave: #33280f;
+    --c-peligro: #ff9d9d;
+    --c-peligro-suave: #3a1a1a;
+    --c-info: #93c0f2;
+    --c-info-suave: #16263a;
+    --c-neutro: #c2c0b8;
+    --c-neutro-suave: #2b2d28;
+    --c-foco: #8ab4f8;
+    --c-seleccion: #24463c;
+    --sombra-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --sombra-2: 0 2px 8px rgb(0 0 0 / 0.45);
+    --sombra-3: 0 12px 32px rgb(0 0 0 / 0.55);
+  }
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --c-fondo: #141513;
+  --c-superficie: #1c1d1a;
+  --c-superficie-2: #222420;
+  --c-superficie-3: #2b2d28;
+  --c-borde: #363832;
+  --c-borde-fuerte: #75776d;
+  --c-texto: #ecebe6;
+  --c-texto-2: #c2c0b8;
+  --c-texto-3: #a3a097;
+  --c-primario: #4fbf9f;
+  --c-primario-hover: #6fd0b3;
+  --c-primario-texto: #0b1f1a;
+  --c-primario-suave: #17332b;
+  --c-primario-texto-suave: #9fe3cd;
+  --c-exito: #86d9a2;
+  --c-exito-suave: #173022;
+  --c-alerta: #f0c060;
+  --c-alerta-suave: #33280f;
+  --c-peligro: #ff9d9d;
+  --c-peligro-suave: #3a1a1a;
+  --c-info: #93c0f2;
+  --c-info-suave: #16263a;
+  --c-neutro: #c2c0b8;
+  --c-neutro-suave: #2b2d28;
+  --c-foco: #8ab4f8;
+  --c-seleccion: #24463c;
+  --sombra-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --sombra-2: 0 2px 8px rgb(0 0 0 / 0.45);
+  --sombra-3: 0 12px 32px rgb(0 0 0 / 0.55);
+}
+
+/* ------------------------------------------------------------------ base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-fondo);
+  color: var(--c-texto);
+  font-family: var(--fuente);
+  font-size: var(--texto-md);
+  line-height: var(--interlineado);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.2;
+  font-weight: var(--peso-fuerte);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--texto-2xl);
+}
+
+h2 {
+  font-size: var(--texto-xl);
+}
+
+h3 {
+  font-size: var(--texto-lg);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--c-primario);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--c-primario-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-foco);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--c-seleccion);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.num,
+.importe {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: var(--fuente-mono);
+}
+
+/* Solo para lectores de pantalla. */
+.sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
