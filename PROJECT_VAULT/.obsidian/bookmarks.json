@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "ctime": 1795979795736,
+      "path": "Home.md",
+      "title": "Inicio"
+    },
+    {
+      "type": "file",
+      "ctime": 1795979795737,
+      "path": "README.md",
+      "title": "README"
+    },
+    {
+      "type": "file",
+      "ctime": 1795979795738,
+      "path": "MASTER_CONTEXT.md",
+      "title": "Contexto maestro"
+    },
+    {
+      "type": "file",
+      "ctime": 1795979795739,
+      "path": "PROJECT_STATE.md",
+      "title": "Estado actual"
+    },
+    {
+      "type": "file",
+      "ctime": 1795979795740,
+      "path": "CONTEXT_INDEX.md",
+      "title": "Índice de contexto"
+    },
+    {
+      "type": "file",
+      "ctime": 1795979795741,
+      "path": "AGENTS.md",
+      "title": "Agentes"
+    },
+    {
+      "type": "file",
+      "ctime": 1795979795742,
+      "path": "03_funcional/mapa-funcional.md",
+      "title": "Mapa funcional"
+    },
+    {
+      "type": "file",
+      "ctime": 1795979795743,
+      "path": "08_grafo/GRAFO.md",
+      "title": "Grafo"
+    },
+    {
+      "type": "file",
+      "ctime": 1795979795744,
+      "path": "09_riesgos/registro-de-riesgos.md",
+      "title": "Riesgos"
+    },
+    {
+      "type": "file",
+      "ctime": 1795979795745,
+      "path": "UNKNOWNS.md",
+      "title": "Desconocidos"
+    }
+  ]
+}

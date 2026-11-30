@@ -1,0 +1,239 @@
+---
+id: "PV-EXE-MSG"
+titulo: "Mensajes relevantes del ejecutable"
+tipo: "evidencia"
+nivel: 4
+estado_conocimiento: "VERIFICADA"
+confianza: "alta"
+resumen: "220 mensajes de usuario filtrados por tema (soporte, activación, borrados, fiscal, caja, stock) de 2148 totales."
+fuentes: ["05_ejecutable/_extraccion/exe_cadenas.md"]
+tags: ["puntov/exe", "evidencia"]
+generado_por: "herramientas/generar_notas.md"
+actualizado: "2026-11-29"
+---
+
+# Mensajes relevantes del ejecutable
+
+Filtro: soporte, urgencias, activación y licencia, vencimientos, bloqueos, respaldo, eliminación, temas fiscales (DNIT, SIFEN, timbrado, inutilización), caja y stock.
+El texto está redactado. El offset sirve para ubicar el mensaje en el binario.
+
+- `0x48470` Inutilizacion por Problema de Sistema
+- `0x499a0` Informes de STOCK de Semen por Propietario, Producto y Fechas
+- `0x4a69c` Preceso de Eliminacion Terminado... Hasta la Fecha =
+- `0x4a790` Informes de Ingreso o Arqueo de Caja de las Ventas
+- `0x4b2ac` Informes de los Cheques Cliente y Fechas de Vencimiento
+- `0x4b384` Informes de los Cheques Banco y Fechas de Vencimiento
+- `0x4b508` Informes de las Factura No Canc. Ord. por Fecha Vencimiento (Con Util.)
+- `0x4b824` Informes de las Factura No Canc. Ord. por Fecha Vencimiento (Sin Util.)
+- `0x4ff9c` Informes de Movimiento de Stock - Completo
+- `0x50584` Informes de Stock Historico de Productos a la Fecha
+- `0x50600` Informes de Movimiento de Stock - Solo con Movi.
+- `0x506c0` Informes del Stock por Marca y/o Tipo Producto con Pr. Venta
+- `0x50794` Informes de Stock Valorizado Compra-Venta
+- `0x5084c` Informes del Stock por Marca y/o Tipo Producto con Pr. Compra y Venta
+- `0x509d8` Informes del Stock por Marca y/o Tipo Producto con Pr. Compra y Venta (Resumen)
+- `0x510e0` SOPORTE TECNICO REQUERIDO, SE DEBE DE AGREGAR 'TipoImpresion' y 'TipoCaja' (001) a 'T_FacturaCliente'. URGENTE, SINO EL SISTEMA PUNTOV NO FUNCIONARA, LLAMAR AL
+- `0x512d8` SOPORTE TECNICO REQUERIDO, SE DEBE DE AGREGAR 'Timbrado' a 'T_FacturaCliente'. URGENTE, SINO EL SISTEMA PUNTOV NO FUNCIONARA, LLAMAR AL
+- `0x514bc` SOPORTE TECNICO REQUERIDO, SE DEBE DE AGREGAR 'Timbrado' a 'T_NotaCreditoCliente'. URGENTE, SINO EL SISTEMA PUNTOV NO FUNCIONARA, LLAMAR AL
+- `0x516a8` SOPORTE TECNICO REQUERIDO, SE DEBE DE AGREGAR 'TipoCaja' a 'T_NotaCreditoCliente'. URGENTE, SINO EL SISTEMA PUNTOV NO FUNCIONARA, LLAMAR AL
+- `0x54a10` '109' AS TIPO_COMPROBANTE, dbo.T_FacturaCliente.Fecha, dbo.T_FacturaCliente.Timbrado, dbo.V_RG90_2.NUMERO,
+- `0x55df8` dbo.M_Cliente.RUC, dbo.T_FacturaClienteDetalle.IdImpuesto, dbo.V_RG90_2.NUMERO, dbo.T_FacturaCliente.TipoEstado, dbo.T_FacturaCliente.IdUsuario, dbo.T_FacturaCliente.FechaReg, dbo.T_FacturaCliente.Timbrado,
+- `0x56d78` dbo.T_NotaCreditoCliente.Timbrado , dbo.V_RG90_2.Numero, dbo.V_RG90_Cliente.RUC
+- `0x577e0` dbo.V_ArqueoTotalGral.TotalGral, dbo.T_Arqueo.MontoApertura + dbo.V_ArqueoTotalGral.TotalGral AS MontoATotalG, dbo.T_Arqueo.Obs, dbo.T_Arqueo.TipoEstado, dbo.T_Arqueo.IdUsuarioArqueo,
+- `0x57958` dbo.T_Arqueo.IdUsuario , dbo.T_Arqueo.FechaReg
+- `0x579cc` dbo.V_ArqueoTotalGral ON dbo.T_Arqueo.IdArqueo = dbo.V_ArqueoTotalGral.IdArqueo LEFT OUTER JOIN
+- `0x57a94` dbo.S_Usuario ON dbo.T_Arqueo.IdUsuarioArqueo = dbo.S_Usuario.IdUsuario
+- `0x59064` Esta Seguro de Generar un Nuevo Arqueo de Caja.
+- `0x591f4` Agregar T_Presupuesto..... 'IdArqueo' 'FechaCanc' 'TipoImpresion'
+- `0x59844` Nuevo Arqueo de Caja
+- `0x5a334` dbo.T_Presupuesto.Obs , dbo.T_Presupuesto.IdArqueo, dbo.T_Presupuesto.TipoImpresion, dbo.T_Presupuesto.IdUsuario
+- `0x5a908` '110' AS TIPO_COMPROBANTE, dbo.T_NotaCreditoCliente.Fecha, dbo.T_NotaCreditoCliente.Timbrado, dbo.V_RG90_2n.NUMERO,
+- `0x5a9f8` dbo.T_Presupuesto.IdArqueo, dbo.M_Cliente.Descripcion, dbo.T_Presupuesto.Obs, dbo.M_Cliente.RUC, dbo.T_Presupuesto.TipoImpresion,
+- `0x5b178` Introduzca TipoCaja
+- `0x5b898` URGENTE agregar T_FacturaCliente TipoImpresion char(1) 'N'
+- `0x5bca0` URGENTE agregar T_FacturaCliente TipoCaja char(3) '001'
+- `0x5bf34` dbo.T_NotaCreditoClienteDetalle.IdImpuesto, dbo.V_RG90_2n.NUMERO, dbo.T_NotaCreditoCliente.TipoEstado, dbo.T_NotaCreditoCliente.IdUsuario, dbo.T_NotaCreditoCliente.FechaReg, dbo.T_NotaCreditoCliente.Timbrado,
+- `0x5c304` Introduzca DESDE NroFacturaCliente. IMPORTANTE: ESTE NroFacturaCliente DEBE DE SER EL PRIMER NRO DE MF_Fecha. SINO OCURRIRA ERRORES QUE YA NO PODRA CORREGIR. REALICE COPIA DE SEGURIDAD DE LA DB
+- `0x5c5b8` ' AND TipoCaja = '
+- `0x5caac` END AS IDENTIFICACION, dbo.M_Cliente.Descripcion AS RAZON_SOCIAL, '109' AS TIPO_COMPROBANTE, dbo.T_FacturaCliente.Fecha, dbo.T_FacturaCliente.Timbrado, dbo.V_RG90_2.NUMERO,
+- `0x5d824` dbo.V_RG90_2.Numero , dbo.T_FacturaCliente.TipoEstado, dbo.T_FacturaCliente.IdUsuario, dbo.T_FacturaCliente.FechaReg, dbo.T_FacturaCliente.Timbrado
+- `0x6059c` Esta Seguro de Vaciar la Tabla
+- `0x6080c` Para BLOQUEAR O DESBLOQUEAR STOCK (CANTIDAD ACTUAL) introduzca la clave Correspondiente para el NroSerial.:
+- `0x60e4c` El Arqueo ACTUAL ABIERTO es el Nro.:
+- `0x61ac0` Desea Eliminar V_ProductoPrVentPrComp
+- `0x625d8` Al eliminar este Registro estará eliminando permanentemente este y todos los registros que se encuentran relacionados con el mismo. Esta seguro de Eliminar este Registro.
+- `0x62734` Eliminación de Registro
+- `0x62768` Este Registro acaba de ser Eliminado
+- `0x63fbc` Con esta Transacción el StockActual es Negativo. El StockActual seria de:
+- `0x66414` Esta seguro de cambiar su clave de seguridad Si/No
+- `0x66508` Modulos solo para el Soporte Tecnico
+- `0x6bf0c` ESTA COMPLETAMENTE SEGURO DE EJECUTAR ESTOS CAMBIOS desde el PRECIOS DE COSTO
+- `0x6bfac` dbo.T_PagoClienteCheque.FechaVenc , dbo.T_PagoClienteCheque.MontoCheque FROM dbo.T_PagoClienteCheque INNER JOIN dbo.M_Banco ON dbo.T_PagoClienteCheque.IdBanco = dbo.M_Banco.IdBanco INNER JOIN
+- `0x6c518` Esta Seguro de CREAR/RESTAURAR la Base de Datos
+- `0x6d344` Esta Seguro de CREAR Nueva Base de Datos
+- `0x728d0` dbo.T_PagoClienteFactura.IdFacturaClienteCuota, dbo.T_FacturaClienteCuota.NroCuota, dbo.T_FacturaClienteCuota.Fecha AS FechaVencCuota
+- `0x7550c` ESTA COMPLETAMENTE SEGURO DE EJECUTAR ESTOS CAMBIOS desde los PRECIOS DE VENTA ESTANDAR/MINIMO
+- `0x75870` Windows no puede iniciar esta la Base de Datos esta incompleta o dañada (en el registro), desea a restaurala. (Código del Error:
+- `0x78c0c` Este Modulo es exclusivo para el Soporte Tecnico del Sistema
+- `0x7b3e8` Esta Seguro de Realizar este
+- `0x7b490` el Stock Actual
+- `0x7b4c8` Esta seguro de Eliminar este Registro
+- `0x7ba68` Generando copia de seguridad en el servidor...
+- `0x7bcd8` Copia de Seguridad realizada y guardada con éxito en:
+- `0x7bd48` Error al realizar la copia de seguridad:
+- `0x7be04` Guardar Copia de Seguridad en:
+- `0x7de00` T_Arqueo - T_Arqueo
+- `0x7e56c` Esta SEGURO de Cerrar:
+- `0x7ec2c` Esta seguro de Realizar la entrega de esta Suscripción
+- `0x80c44` Esta seguro de Cambiar los 4 Precios de Venta
+- `0x8156c` Esta seguro de Cambiar los Precios con TC:
+- `0x815c8` Este Producto No se Puede Eliminar porque tiene Stock
+- `0x81638` No se puede Eliminar
+- `0x81668` Esta seguro de Eliminar este(os) Registro(s)
+- `0x81b10` Ingresar FechaVenc
+- `0x8226c` No se pueden modificar estos Datos, Solo Soporte Tecnico
+- `0x822e4` No se pueden Borrar estos Datos, Solo Soporte Tecnico
+- `0x8237c` Esta SEGURO de Guargar este Registro
+- `0x828dc` Lote, FechaVenc
+- `0x82b44` Esta Transacción No tiene Detalle. Desea Eliminarla
+- `0x831fc` Esta Seguro de Eliminar este Producto
+- `0x8346c` Para Continuar con la Eliminación debe de vaciar el Detalle de esta TRANSACCION
+- `0x83510` Esta Seguro de Eliminar esta Transacción
+- `0x845a8` Esta seguro de Anular esta Factura.
+- `0x85b1c` Esta TRANSACCION ya fue Anulada, no se pueden eliminar los Productos/Servicios
+- `0x87658` La Salida de Dinero se hara desde el Arqueo Abierto
+- `0x876d8` dbo.T_NotaCreditoCliente.IdArqueo , dbo.M_Cliente.Descripcion, dbo.M_Cliente.RUC, dbo.T_FacturaCliente.IdVendedor, dbo.T_NotaCreditoCliente.IdFacturaCliente
+- `0x87ca0` dbo.T_NotaCreditoCliente.TipoEstado, dbo.T_NotaCreditoCliente.IdUsuario, dbo.T_NotaCreditoCliente.IdArqueo, dbo.M_Cliente.Descripcion, dbo.M_Cliente.RUC, dbo.T_FacturaCliente.IdVendedor,
+- `0x87f4c` Usuario con mas de 1 Arqueo Activo, Verificar en el Modulo ARQUEO de CAJA para cerrar el no corresponde.
+- `0x88120` ORDER BY IdArqueo DESC
+- `0x8a408` Esta Seguro de ANULAR este Recibo de Dinero
+- `0x8a6f0` Esta Seguro de Eliminar esta Tarjeta
+- `0x8ab14` Informes de las Cuotas Vencidas con sus Intereses hasta la Fecha Actual
+- `0x8ac2c` Esta Seguro de Eliminar el Pago de Esta Factura
+- `0x8ad80` Esta Seguro de Eliminar este Cheque
+- `0x8ae78` Esta Seguro de Eliminar esta Nota de Credito
+- `0x8b0c0` Ingresar FechaVenc del Cheque:
+- `0x8b210` Ingresar Tipo de Arqueo de Caja de Pagos de Clientes
+- `0x8b36c` Informes de Ventas por Usuario - ARQUEO DE CAJA de Pagos de Clientes
+- `0x8c458` La Entrada de Dinero se hara desde el Arqueo Abierto
+- `0x8c700` Para Continuar con la Eliminación debe de vaciar la Notas de Credito y las Factura
+- `0x8c7ac` Esta Seguro de Eliminar este Cobro
+- `0x8c85c` Esta Seguro de Imprimir este Recibo de Dinero
+- `0x8d41c` AND FechaVenc >= CAST('
+- `0x8d7cc` No se puede Eliminar. El Recibo de Dinero esta ANULADA
+- `0x8e068` No se puede Eliminar. El Recibo de Dinero esta IMPRESA y ANULADA
+- `0x8e0f0` No se puede Eliminar. El Recibo de Dinero esta IMPRESA
+- `0x8f518` Ingresar Tipo de Arqueo de Caja
+- `0x8f60c` Informes de Ventas por Usuario por Factura- ARQUEO DE CAJA
+- `0x8f6c4` Informes de Ventas por Usuario por Produncto - ARQUEO DE CAJA
+- `0x94354` Esta Seguro de Generar estas Facturas. DESDE =
+- `0x94e7c` Informes de Produccion por Usuario - ARQUEO DE CAJA
+- `0x94f74` Informes de las Produccion No Canc. Ord. por Fecha Vencimiento (Sin Util.)
+- `0x957a4` Esta Seguro de Eliminar esta Completamente esta Produccion
+- `0x95cd8` Esta seguro de Anular esta Produccion.
+- `0x961d4` Informes de Remision por Usuario - ARQUEO DE CAJA de Pagos de Clientes
+- `0x964fc` Informes de Remision por Usuario - ARQUEO DE CAJA
+- `0x96cd4` Mesa - V_MesaInActiva
+- `0x96ed4` Esta Seguro de Eliminar esta Completamente esta Remision
+- `0x96f4c` No se puede Eliminar esta Remision porque tiene Detalle de Productos
+- `0x97484` Esta seguro de Anular esta Remision.
+- `0x97548` Total de Pago Invalido, desea Eliminar Todos los Pagos
+- `0x97660` Esta seguro de Eliminar este Pago
+- `0x97928` Esta seguro de Vaciar esta Fila
+- `0x9796c` Vaciar de Registro
+- `0x97b2c` Esta seguro de Vaciar Todo
+- `0x97b68` Vaciar de Todo
+- `0x97d60` No se Pueden eliminar Todos las Cuotas, porque existen cuotas Pagadas
+- `0x980dc` Desea Eliminar Todas las Cuotas
+- `0x9947c` Ajuste de Stock (- +)
+- `0x99a14` Esta seguro de Anular esta Prestamo.
+- `0x9a7e0` Esta seguro de Borrar Todo
+- `0x9ad98` Monto Apertura de Caja
+- `0x9af98` Presione SI = Para CERRAR este ARQUEO,
+- `0x9b0bc` CERRAR Arqueo de Caja
+- `0x9b0ec` IdUsuarioArqueo =
+- `0x9b300` Seleccione Tipo de Reporte Arqueo
+- `0x9b4e4` Esta seguro de Anular esta OrdenPago.
+- `0x9b72c` dbo.S_Usuario ON dbo.T_Arqueo.IdUsuarioArqueo = dbo.S_Usuario.IdUsuario GROUP BY dbo.T_Arqueo.IdArqueo, dbo.V_FacturaCliente.TipoEstado
+- `0x9bb04` dbo.T_Arqueo.MontoApertura, dbo.V_ArqueoTotalGral.TotalGral, dbo.T_Arqueo.MontoApertura + dbo.V_ArqueoTotalGral.TotalGral AS MontoATotalG, dbo.T_Arqueo.Obs, dbo.T_Arqueo.TipoEstado, dbo.T_Arqueo.IdUsuarioArqueo, dbo.T_Arqueo.IdUsuario
+- `0x9c4a8` IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_T_FacturaCliente_IdArqueo' AND object_id = OBJECT_ID('dbo.T_FacturaCliente'))
+- `0x9c888` IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_T_OtroEgreso_IdArqueo' AND object_id = OBJECT_ID('dbo.T_OtroEgreso'))
+- `0x9cb94` IF OBJECT_ID('dbo.fn_ArqueoIE', 'IF') IS NOT NULL DROP FUNCTION dbo.fn_ArqueoIE
+- `0x9d550` IF OBJECT_ID('dbo.V_ArqueoIE', 'V') IS NOT NULL DROP VIEW dbo.V_ArqueoIE
+- `0x9d6d8` fc.FechaCanc, fc.IdCondicionVenta, cli.Descripcion, cli.RUC, fc.Obs, fc.IdArqueo, fc.TipoImpresion,
+- `0x9ddd4` oe.Obs, oe.TipoEstado, oe.IdArqueo, oe.IdUsuario, oe.FechaReg
+- `0x9ea98` ? Estructura de Arqueo actualizada y optimizada correctamente.
+- `0x9f13c` Este Listado de Nesecidad es en Base a TODOS los PEDIDOS ACTIVOS
+- `0x9f3a0` Esta seguro de CERRAR esta Nota de Pedido
+- `0xa00f8` Esta seguro de CERRAR este ResumenCobranza
+- `0xa0298` Esta seguro de que esta Factura FUE ENTREGADA Y FIRMADA
+- `0xa0490` Esta seguro de que esta Factura NO FUE ENTREGADA
+- `0xa0518` Esta Factura Fue Entregada, No Puede ser Eliminada
+- `0xa05b4` Esta Factura Fue COBRADA, No Puede ser Eliminada
+- `0xa061c` Esta seguro de Eliminar esta Factura a ser Entregada
+- `0xa0e40` Esta seguro de CERRAR este ResumenFactura
+- `0xa2b88` Esta Seguro de Guardar los cambios en esta Ficha
+- `0xa2f50` Esta seguro de Eliminar este Producto
+- `0xa3034` Esta seguro de Eliminar TODOS los Producto
+- `0xa344c` Esta seguro de REALIZAR LAS ACTUALIZACIONES DE ESTE INVENTARIO
+- `0xa3bac` Esta Seguro de V_InventarioDetalle.IdProveedor = 1552 ==>> M_Producto.CantidadActual
+- `0xa3e10` Esta Seguro de V_Ventas18082025
+- `0xa3f00` Esta Seguro de V_Compras18082025
+- `0xa4124` Esta Seguro de Crear un Nuevo Inventario
+- `0xa4b50` Esta Seguro de que este Pedido ya fue Realizado
+- `0xa4c30` Esta Seguro de que este Pedido NO fue Realizado
+- `0xa531c` Informes de stock por Deposito
+- `0xa7018` Esta seguro de Anular esta ReciboEquipo.
+- `0xa7ff4` Esta seguro de Anular esta OrdenCompra.
+- `0xa88cc` Esta Seguro de que este Pedido ya fue ENTREGADO
+- `0xa8930` Esta Seguro de que este Pedido NO fue entregado
+- `0xa9abc` Esta seguro de Anular esta Presupuesto.
+- `0xab8f0` Esta seguro de Eliminar este ProductoCombo
+- `0xac700` Ingresar Tipo de Informes de Cuotas Vencidas
+- `0xaca0c` Informes de las Cuotas Vencidas con Rango Fecha
+- `0xadd34` Usted No esta Autorizado para Realizar el DESBLOQUEO.
+- `0xae29c` Solo para Facturacion Electronica
+- `0xaead8` Esta Seguro de Eliminar los Datos de Fact. Electronica
+- `0xaf5c0` - Fecha Venc.:
+- `0xaf6cc` - Fecha Venc.: 05/
+- `0xaf6f8` Cambiar Tipo de Factura - ESTA SEGURO DE CONTINUAR
+- `0xaf764` Consulte con el SOPORTE TECNICO
+- `0xafaac` esta SEGURO de Entregar en este Arqueo Nro.
+- `0xafb0c` Monto a Entregar por el Arqueo Nro. =
+- `0xafca4` Esta seguro de Inactivar esta Factura y Recuperar estas Mercaderia
+- `0xaffb0` Para Soporte Tecnico -> Agregar a la Tabla T_Presupuesto, las columnas IdCondicionVenta, TipoFactura, IdVendedor, IdRepartidor
+- `0xb100c` Esta Revista no Puede Ser Eliminada porque ya Fue Eliminada
+- `0xb13c4` Informes de las Cuotas Pendientes Ord. por Cliente / Fecha Vencimiento
+- `0xb1584` . Arqueo Nro.:
+- `0xb1dac` 3 = Stock Valorizado
+- `0xb1e54` 6 = Stock Minimo
+- `0xb2364` Esta Seguro de Inutilizar Nro.Fact. FE
+- `0xb2534` TipoEstado = 'C' AND IdArqueo =
+- `0xb2620` esta VENCIDO.
+- `0xb265c` El Sistema se Cerrara, debe de Actualizar el TIMBRADO para volver a Facturar.
+- `0xb26fc` esta POR VENCER. Solicite ya Nuevo TIMBRADO.
+- `0xb4204` La Cantidad a Vender es Mayor al Stock Actual =
+- `0xb59dc` AND TipoCaja = '
+- `0xb69e0` Esta Factura ya esta Anulada, y ya fue a la SIFEN
+- `0xb6da8` No se puede Eliminar. La Factura tiene Cuotas Generadas
+- `0xb6ec4` No se puede Modificar/Eliminar. La Factura esta IMPRESA y ANULADA
+- `0xb6f94` No se puede Modificar/Eliminar. La Factura esta IMPRESA
+- `0xb7008` No se puede Modificar/Eliminar. La Factura esta ANULADA
+- `0xb7544` Para ingresar un Cheque debe completar los datos de Banco, NroCuenta, NroCheque y FechaVenc
+- `0xb7a0c` Esta Seguro de BORRAR las Facturas de
+- `0xb7a60` Esta Seguro de Generar estas Facturas de
+- `0xb7da8` . Esta Seguro de CONTINUAR Generar estas Facturas de
+- `0xbb1fc` La factura No fue Registrada en la SIFEN
+- `0xbb298` La factura No fue Anulada en la SIFEN
+- `0xbb318` La Nota de Credito No fue Registrada en la SIFEN
+- `0xbb4e8` La Inutilización No fue Registrada en la SIFEN
+- `0xbbe3c` Inutilización NO Enviada a la SIFEN... ERROR
+- `0xbcc4c` Informes de las Facturas Proveedor (Compras) No Canc. Ord. por Fecha Vencimiento (Sin Util.)
+- `0xbcd0c` Esta Factura ya fue Anulada, no se pueden eliminar los Productos/Servicios
+- `0xbe4a8` ArqueoCompraGastoConDeposito = EN V_FacturaProveedor AGREGAR IdArqueo
+- `0xbead0` AGREGAR IdArqueo EN T_NotaCreditoCliente Y EN V_NotaCreditoCliente => IdArqueo, M_CLIENTE.Descricion,RUC
+- `0xbeba8` Ingresar Número de TIMBRADO:
+- `0xbec28` Ingresar Número de CAJA:
+- `0xbef38` Debe de Imprimirla, Anularla o Eliminarla.
+- `0x110029` Vista Preliminar del Contenido de la Grilla
+- `0x367c00` Ajuste Negativos de Stock

@@ -1,0 +1,10 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00_sistema/inbox",
+  "attachmentFolderPath": "00_sistema/adjuntos",
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "promptDelete": false,
+  "showUnsupportedFiles": false
+}
